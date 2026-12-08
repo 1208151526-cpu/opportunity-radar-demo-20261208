@@ -172,6 +172,7 @@ function renderAll() {
   if (!state.data) return;
   renderIdentity();
   renderKpis();
+  renderHeroCoverage();
   renderGradeChart();
   renderMiniStations();
   renderDashboardTable();
@@ -194,7 +195,7 @@ function renderIdentity() {
 function renderKpis() {
   const stats = state.data.stats;
   const cards = [
-    { label: "商机总量", value: stats.total, note: "覆盖 31 个省级行政区", cls: "" },
+    { label: "商机总量", value: stats.total, note: "覆盖 31 个省级行政区", cls: "ink" },
     { label: "A级商机", value: stats.grade_a, note: "金额 ≥ 1,000 万", cls: "orange" },
     { label: "认领率", value: `${stats.claim_rate}%`, note: `${stats.claimed} 条已认领`, cls: "green" },
     { label: "跟进率", value: `${stats.follow_up_rate}%`, note: `${stats.following} 条已进入跟进`, cls: "navy" },
@@ -206,6 +207,15 @@ function renderKpis() {
       <div class="kpi-value">${escapeHtml(card.value)}</div>
       <div class="kpi-note">${escapeHtml(card.note)}</div>
     </article>`).join("");
+}
+
+function renderHeroCoverage() {
+  const target = $("#hero-coverage");
+  if (!target || !state.data) return;
+  const rows = [...state.data.opportunities].sort((a, b) => a.province.localeCompare(b.province, "zh-CN"));
+  target.innerHTML = rows.map((row) => `
+    <span class="coverage-cell grade-${row.grade.toLowerCase()}" title="${escapeAttr(row.province)} · ${escapeAttr(row.grade)}级">${escapeHtml(row.province.slice(0, 2))}</span>
+  `).join("");
 }
 
 function renderGradeChart() {

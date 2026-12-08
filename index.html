@@ -18,11 +18,17 @@
     <aside class="sidebar">
       <div class="sidebar-label">项目空间</div>
       <nav class="nav" aria-label="主导航">
-        <button class="nav-item active" data-view="dashboard"><span>◈</span>总览</button>
-        <button class="nav-item" data-view="pool"><span>⌕</span>商机池</button>
-        <button class="nav-item" data-view="pipeline"><span>⇥</span>五站接力</button>
-        <button class="nav-item" data-view="ops"><span>◎</span>运营台</button>
-        <button class="nav-item" data-view="acceptance"><span>✓</span>验收</button>
+        <div class="nav-group">
+          <div class="nav-label">工作台</div>
+          <button class="nav-item active" data-view="dashboard"><span>◈</span>总览</button>
+          <button class="nav-item" data-view="pool"><span>⌕</span>商机池</button>
+          <button class="nav-item" data-view="pipeline"><span>⇥</span>五站接力</button>
+        </div>
+        <div class="nav-group">
+          <div class="nav-label">治理</div>
+          <button class="nav-item" data-view="ops"><span>◎</span>运营台</button>
+          <button class="nav-item" data-view="acceptance"><span>✓</span>验收</button>
+        </div>
       </nav>
       <div class="sidebar-note">
         <div class="pulse-ring"><i></i></div>
@@ -46,6 +52,7 @@
           </div>
         </div>
         <div class="top-actions">
+          <div class="system-state"><i></i><span>演示服务在线</span></div>
           <button id="refresh-button" class="icon-button" type="button" title="刷新数据">
             <span class="refresh-icon" aria-hidden="true">↻</span><span class="action-text">刷新</span>
           </button>
@@ -90,10 +97,10 @@
                 <button class="el-button el-button--plain" data-view-jump="pool">查看商机池</button>
               </div>
             </div>
-            <div class="hero-summary" aria-label="系统覆盖摘要">
-              <div class="hero-summary-item"><span>省级覆盖</span><strong>31</strong><small>个省级行政区</small></div>
-              <div class="hero-summary-item"><span>组织范围</span><strong>8</strong><small>个区域与商务组</small></div>
-              <div class="hero-summary-item"><span>流程节点</span><strong>5</strong><small>站交接与验收</small></div>
+            <div class="hero-inspector" aria-label="商机覆盖矩阵">
+              <div class="hero-inspector-head"><span>覆盖矩阵</span><span class="live-chip"><i></i>DEMO LIVE</span></div>
+              <div id="hero-coverage" class="hero-coverage"></div>
+              <div class="hero-inspector-foot"><span>31 省级区域</span><span>8 路由组</span><span>5 交接节点</span></div>
             </div>
           </div>
 
@@ -171,7 +178,7 @@
         <section id="view-acceptance" class="view">
           <div class="page-heading"><div><span class="section-label">质量验收</span><h2>验收与交付</h2><p>展示 REQ→BR→AC 追踪状态；未执行项不会显示为通过。</p></div><span id="acceptance-summary" class="el-tag el-tag--info">加载中</span></div>
           <div class="content-grid">
-            <article class="el-card panel"><div class="panel-head"><div><span class="section-label">交接记录ABILITY</span><h3>验收用例</h3></div></div><div id="acceptance-list" class="acceptance-list"></div></article>
+            <article class="el-card panel"><div class="panel-head"><div><span class="section-label">验收追踪</span><h3>验收用例</h3></div></div><div id="acceptance-list" class="acceptance-list"></div></article>
             <article class="el-card panel"><div class="panel-head"><div><span class="section-label">风险与限制</span><h3>发布边界</h3></div></div><div id="findings-list" class="finding-list"></div></article>
           </div>
           <article class="el-card doc-card"><div><span class="section-label">交付说明</span><h3>本地运行与交付文档</h3><p>完整源码、规格、测试记录、审查报告和未完成项随 Workspace ZIP 交付。演示环境不等同生产上线。</p><div class="doc-actions"><span class="el-tag">Python 3.10+</span><span class="el-tag">SQLite</span><span class="el-tag">无第三方依赖</span></div></div></article>
