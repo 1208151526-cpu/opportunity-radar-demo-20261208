@@ -16,13 +16,7 @@
     </div>
 
     <aside class="sidebar">
-      <div class="brand">
-        <div class="brand-mark"><span></span><span></span><span></span></div>
-        <div>
-          <strong>商机雷达</strong>
-          <small>Opportunity Radar</small>
-        </div>
-      </div>
+      <div class="sidebar-label">项目空间</div>
       <nav class="nav" aria-label="主导航">
         <button class="nav-item active" data-view="dashboard"><span>◈</span>总览</button>
         <button class="nav-item" data-view="pool"><span>⌕</span>商机池</button>
@@ -40,11 +34,21 @@
 
     <div class="workspace">
       <header class="topbar">
-        <div>
-          <div class="eyebrow">建筑工程事业部 / 招投标商机管理</div>
-          <h1 id="page-title">商机总览</h1>
+        <div class="topbar-main">
+          <button class="top-brand" type="button" data-view-jump="dashboard" aria-label="返回总览">
+            <span class="top-brand-mark"><i></i><i></i><i></i></span>
+            <span class="top-brand-copy"><strong>商机雷达</strong><small>Opportunity Radar</small></span>
+          </button>
+          <span class="topbar-divider" aria-hidden="true"></span>
+          <div class="page-meta">
+            <div class="eyebrow">建筑工程事业部 / 招投标商机管理</div>
+            <h1 id="page-title">商机总览</h1>
+          </div>
         </div>
         <div class="top-actions">
+          <button id="refresh-button" class="icon-button" type="button" title="刷新数据">
+            <span class="refresh-icon" aria-hidden="true">↻</span><span class="action-text">刷新</span>
+          </button>
           <label class="role-picker">
             <span>演示角色</span>
             <select id="role-select">
@@ -59,30 +63,37 @@
       </header>
 
       <main id="main-content" class="main-content" aria-live="polite">
-        <div id="global-loading" class="loading-panel">
-          <div class="radar-loader"><span></span></div>
-          <p>正在同步商机与五站状态…</p>
+        <div id="global-loading" class="loading-panel skeleton-shell" aria-label="正在加载商机数据">
+          <div class="skeleton-hero skeleton-shimmer"></div>
+          <div class="skeleton-kpi-grid">
+            <div class="skeleton-kpi skeleton-shimmer"></div>
+            <div class="skeleton-kpi skeleton-shimmer"></div>
+            <div class="skeleton-kpi skeleton-shimmer"></div>
+            <div class="skeleton-kpi skeleton-shimmer"></div>
+          </div>
+          <div class="skeleton-content-grid">
+            <div class="skeleton-panel skeleton-shimmer"></div>
+            <div class="skeleton-panel skeleton-shimmer"></div>
+          </div>
+          <div class="skeleton-table skeleton-shimmer"></div>
         </div>
         <div id="global-error" class="error-panel hidden"></div>
 
         <section id="view-dashboard" class="view active">
           <div class="hero-card">
             <div class="hero-copy">
-              <span class="hero-kicker">AI-ASSISTED OPPORTUNITY FLOW</span>
-              <h2>让每一条商机，<br>都有明确的下一站。</h2>
-              <p>从 31 省模拟数据到区域组路由、线上认领、跟进和五站交接，一屏掌握商机流转。</p>
+              <span class="hero-kicker">工作台概览</span>
+              <h2>商机流转，一屏掌握</h2>
+              <p>统一查看区域商机、认领跟进与五站交接状态，让每一次协作都有明确下一步。</p>
               <div class="hero-actions">
                 <button class="el-button el-button--primary" data-view-jump="pipeline">进入接力工作台</button>
                 <button class="el-button el-button--plain" data-view-jump="pool">查看商机池</button>
               </div>
             </div>
-            <div class="radar-visual" aria-label="商机雷达覆盖示意图">
-              <div class="radar-orbit orbit-a"></div>
-              <div class="radar-orbit orbit-b"></div>
-              <div class="radar-orbit orbit-c"></div>
-              <div class="radar-sweep"></div>
-              <div class="radar-center">31<span>省覆盖</span></div>
-              <i class="radar-dot d1"></i><i class="radar-dot d2"></i><i class="radar-dot d3"></i><i class="radar-dot d4"></i>
+            <div class="hero-summary" aria-label="系统覆盖摘要">
+              <div class="hero-summary-item"><span>省级覆盖</span><strong>31</strong><small>个省级行政区</small></div>
+              <div class="hero-summary-item"><span>组织范围</span><strong>8</strong><small>个区域与商务组</small></div>
+              <div class="hero-summary-item"><span>流程节点</span><strong>5</strong><small>站交接与验收</small></div>
             </div>
           </div>
 
@@ -90,23 +101,23 @@
 
           <div class="content-grid two-thirds">
             <article class="el-card panel">
-              <div class="panel-head"><div><span class="section-label">MARKET PULSE</span><h3>商机等级分布</h3></div><span class="el-tag el-tag--info">演示数据</span></div>
+              <div class="panel-head"><div><span class="section-label">等级结构</span><h3>商机等级分布</h3></div><span class="el-tag el-tag--info">演示数据</span></div>
               <div id="grade-chart" class="grade-chart"></div>
             </article>
             <article class="el-card panel">
-              <div class="panel-head"><div><span class="section-label">HANDOFF FLOW</span><h3>五站进度</h3></div><button class="text-button" data-view-jump="pipeline">查看全部</button></div>
+              <div class="panel-head"><div><span class="section-label">流程状态</span><h3>五站进度</h3></div><button class="text-button" data-view-jump="pipeline">查看全部</button></div>
               <div id="mini-stations" class="mini-stations"></div>
             </article>
           </div>
 
           <article class="el-card panel">
-            <div class="panel-head"><div><span class="section-label">LATEST SIGNALS</span><h3>重点商机</h3></div><span id="last-refresh" class="muted"></span></div>
+            <div class="panel-head"><div><span class="section-label">最新动态</span><h3>重点商机</h3></div><span id="last-refresh" class="muted"></span></div>
             <div class="table-wrap"><table class="el-table"><thead><tr><th>商机</th><th>省份</th><th>等级</th><th>金额</th><th>目标组</th><th>状态</th><th>截止日期</th></tr></thead><tbody id="dashboard-table"></tbody></table></div>
           </article>
         </section>
 
         <section id="view-pool" class="view">
-          <div class="page-heading"><div><span class="section-label">OPPORTUNITY POOL</span><h2>商机池</h2><p>统一筛选、认领和跟进，所有写操作直达 SQLite。</p></div><button id="export-button" class="el-button el-button--primary">导出当前筛选 CSV</button></div>
+          <div class="page-heading"><div><span class="section-label">商机中心</span><h2>商机池</h2><p>统一筛选、认领和跟进，所有写操作直达 SQLite。</p></div><button id="export-button" class="el-button el-button--primary">导出当前筛选 CSV</button></div>
           <article class="el-card filter-card">
             <div class="filter-grid">
               <label class="field"><span>关键词</span><input id="filter-search" type="search" placeholder="搜索标题、采购单位或摘要"></label>
@@ -122,11 +133,11 @@
         </section>
 
         <section id="view-pipeline" class="view">
-          <div class="page-heading"><div><span class="section-label">FIVE-STATION RELAY</span><h2>五站接力工作台</h2><p>下游先验收上游；退回必须说明原因，所有状态与事件持久化。</p></div><span class="el-tag el-tag--warning">交接五字段缺一即退</span></div>
+          <div class="page-heading"><div><span class="section-label">流程工作台</span><h2>五站接力工作台</h2><p>下游先验收上游；退回必须说明原因，所有状态与事件持久化。</p></div><span class="el-tag el-tag--warning">交接五字段缺一即退</span></div>
           <div id="station-track" class="station-track"></div>
           <div class="content-grid pipeline-grid">
             <article class="el-card panel station-workbench">
-              <div class="panel-head"><div><span class="section-label">CURRENT OUTPUT</span><h3 id="station-work-title">当前站点</h3></div><span id="station-status-tag" class="el-tag">READY</span></div>
+              <div class="panel-head"><div><span class="section-label">当前输出</span><h3 id="station-work-title">当前站点</h3></div><span id="station-status-tag" class="el-tag">READY</span></div>
               <div id="station-guidance" class="station-guidance"></div>
               <form id="station-form" class="station-form">
                 <label class="field field-wide"><span>结论 *</span><textarea id="handoff-conclusion" rows="3" placeholder="1–2 句话说明本站核心判断"></textarea></label>
@@ -142,28 +153,28 @@
               <div id="station-action-panel" class="station-action-panel hidden"></div>
             </article>
             <aside class="el-card panel event-panel">
-              <div class="panel-head"><div><span class="section-label">TRACE</span><h3>交接事件</h3></div><span class="muted">持久化留痕</span></div>
+              <div class="panel-head"><div><span class="section-label">交接记录</span><h3>交接事件</h3></div><span class="muted">持久化留痕</span></div>
               <div id="audit-events" class="event-list"></div>
             </aside>
           </div>
         </section>
 
         <section id="view-ops" class="view">
-          <div class="page-heading"><div><span class="section-label">OPERATIONS DESK</span><h2>运营台</h2><p>组织覆盖、路由规则、来源边界和 KPI 口径。</p></div><span class="el-tag el-tag--success">规则可解释</span></div>
+          <div class="page-heading"><div><span class="section-label">运营管理</span><h2>运营台</h2><p>组织覆盖、路由规则、来源边界和 KPI 口径。</p></div><span class="el-tag el-tag--success">规则可解释</span></div>
           <div class="content-grid">
-            <article class="el-card panel"><div class="panel-head"><div><span class="section-label">ORGANIZATION</span><h3>八组区域覆盖</h3></div></div><div id="group-cards" class="group-cards"></div></article>
-            <article class="el-card panel"><div class="panel-head"><div><span class="section-label">ROUTING RULES</span><h3>分级与路由口径</h3></div></div><div class="rule-list"><div><b>A</b><span>金额 ≥ 1,000 万，通知组长</span></div><div><b>B</b><span>500 万 ≤ 金额 &lt; 1,000 万，及时推送</span></div><div><b>C</b><span>100 万 ≤ 金额 &lt; 500 万，每日汇总</span></div><div><b>D</b><span>金额 &lt; 100 万，按需查看</span></div></div><div class="notice-box"><strong>跨省 / 重点客户</strong><p>自动进入商务组并记录人工复核原因。</p></div></article>
+            <article class="el-card panel"><div class="panel-head"><div><span class="section-label">组织覆盖</span><h3>八组区域覆盖</h3></div></div><div id="group-cards" class="group-cards"></div></article>
+            <article class="el-card panel"><div class="panel-head"><div><span class="section-label">路由规则</span><h3>分级与路由口径</h3></div></div><div class="rule-list"><div><b>A</b><span>金额 ≥ 1,000 万，通知组长</span></div><div><b>B</b><span>500 万 ≤ 金额 &lt; 1,000 万，及时推送</span></div><div><b>C</b><span>100 万 ≤ 金额 &lt; 500 万，每日汇总</span></div><div><b>D</b><span>金额 &lt; 100 万，按需查看</span></div></div><div class="notice-box"><strong>跨省 / 重点客户</strong><p>自动进入商务组并记录人工复核原因。</p></div></article>
           </div>
-          <article class="el-card panel"><div class="panel-head"><div><span class="section-label">DATA BOUNDARY</span><h3>数据来源与未接入能力</h3></div><span class="el-tag el-tag--warning">生产阻断</span></div><div id="source-coverage" class="coverage-grid"></div></article>
+          <article class="el-card panel"><div class="panel-head"><div><span class="section-label">数据边界</span><h3>数据来源与未接入能力</h3></div><span class="el-tag el-tag--warning">生产阻断</span></div><div id="source-coverage" class="coverage-grid"></div></article>
         </section>
 
         <section id="view-acceptance" class="view">
-          <div class="page-heading"><div><span class="section-label">ACCEPTANCE</span><h2>验收与交付</h2><p>展示 REQ→BR→AC 追踪状态；未执行项不会显示为通过。</p></div><span id="acceptance-summary" class="el-tag el-tag--info">加载中</span></div>
+          <div class="page-heading"><div><span class="section-label">质量验收</span><h2>验收与交付</h2><p>展示 REQ→BR→AC 追踪状态；未执行项不会显示为通过。</p></div><span id="acceptance-summary" class="el-tag el-tag--info">加载中</span></div>
           <div class="content-grid">
-            <article class="el-card panel"><div class="panel-head"><div><span class="section-label">TRACEABILITY</span><h3>验收用例</h3></div></div><div id="acceptance-list" class="acceptance-list"></div></article>
-            <article class="el-card panel"><div class="panel-head"><div><span class="section-label">LIMITATIONS</span><h3>发布边界</h3></div></div><div id="findings-list" class="finding-list"></div></article>
+            <article class="el-card panel"><div class="panel-head"><div><span class="section-label">交接记录ABILITY</span><h3>验收用例</h3></div></div><div id="acceptance-list" class="acceptance-list"></div></article>
+            <article class="el-card panel"><div class="panel-head"><div><span class="section-label">风险与限制</span><h3>发布边界</h3></div></div><div id="findings-list" class="finding-list"></div></article>
           </div>
-          <article class="el-card doc-card"><div><span class="section-label">DELIVERY</span><h3>本地运行与交付文档</h3><p>完整源码、规格、测试记录、审查报告和未完成项随 Workspace ZIP 交付。演示环境不等同生产上线。</p><div class="doc-actions"><span class="el-tag">Python 3.10+</span><span class="el-tag">SQLite</span><span class="el-tag">无第三方依赖</span></div></div></article>
+          <article class="el-card doc-card"><div><span class="section-label">交付说明</span><h3>本地运行与交付文档</h3><p>完整源码、规格、测试记录、审查报告和未完成项随 Workspace ZIP 交付。演示环境不等同生产上线。</p><div class="doc-actions"><span class="el-tag">Python 3.10+</span><span class="el-tag">SQLite</span><span class="el-tag">无第三方依赖</span></div></div></article>
         </section>
       </main>
     </div>

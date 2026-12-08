@@ -211,7 +211,7 @@ function renderKpis() {
 function renderGradeChart() {
   const dist = state.data.grade_distribution;
   const total = Math.max(1, Number(state.data.stats.total));
-  const colors = { A: "#409eff", B: "#67c23a", C: "#e6a23c", D: "#909399" };
+  const colors = { A: "#2563eb", B: "#16a34a", C: "#d97706", D: "#94a3b8" };
   let start = 0;
   const stops = ["A", "B", "C", "D"].map((grade) => {
     const end = start + (Number(dist[grade] || 0) / total) * 100;
@@ -611,6 +611,20 @@ function bindEvents() {
     const stationAction = event.target.closest("[data-station-action]");
     if (stationAction?.dataset.stationAction === "accept") acceptUpstream(stationAction.dataset.id);
   });
+  const refreshButton = $("#refresh-button");
+  if (refreshButton) {
+    refreshButton.addEventListener("click", async () => {
+      refreshButton.disabled = true;
+      try {
+        await bootstrap();
+        showToast("数据已刷新", "success");
+      } catch (error) {
+        showToast(error.message, "error");
+      } finally {
+        refreshButton.disabled = false;
+      }
+    });
+  }
   $("#role-select").addEventListener("change", async (event) => {
     state.role = event.target.value;
     closeDialog();
